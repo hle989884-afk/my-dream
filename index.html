@@ -1,558 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Winter Walk ❄️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080b1d">
+<title>Midnight Sky — Happy New Year 2027</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #e9eef3;
-    font-family: Arial, sans-serif;
-    color: #344256;
-}
-
-.app {
-    width: min(950px, 100%);
-    background: #fffdfb;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px #26334720;
-}
-
-.header {
-    padding: 22px;
-}
-
-.header small {
-    color: #8a9aa9;
-    letter-spacing: 3px;
-}
-
-.header h1 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    margin: 8px 0;
-    font-size: 32px;
-}
-
-.header p {
-    color: #8995a2;
-    font-size: 13px;
-}
-
-.scene {
-    position: relative;
-    width: 100%;
-}
-
-svg {
-    width: 100%;
-    display: block;
-}
-
-.pause {
-    position: absolute;
-    right: 18px;
-    top: 18px;
-    width: 45px;
-    height: 45px;
-    border: none;
-    border-radius: 50%;
-    background: #26384c;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 25px;
-    padding: 25px;
-}
-
-.control label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-.value {
-    color: #5c9d9b;
-}
-
-input[type="range"] {
-    width: 100%;
-    accent-color: #5c9d9b;
-    cursor: pointer;
-}
-
-select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: white;
-    font-size: 14px;
-}
-
-.footer {
-    padding: 0 25px 20px;
-    font-size: 11px;
-    color: #9aa5af;
-}
-
-@media(max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .controls {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 20px;
-    }
-
-    .header h1 {
-        font-size: 27px;
-    }
-}
+:root{color-scheme:dark;--gold:#ffe3a1;--muted:#b8bfd9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b1d;font-family:Georgia,"Times New Roman",serif}
+body{color:#fff}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 15%,rgba(4,6,20,.2) 65%,rgba(2,3,12,.7) 100%)}
+.content{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px 110px;pointer-events:none}
+.eyebrow{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e8d5ad;margin-bottom:18px;opacity:.9}
+h1{font-weight:400;font-size:clamp(42px,10vw,94px);line-height:.98;letter-spacing:-.045em;margin:0;text-shadow:0 0 35px #f6c76b55,0 3px 20px #0008}
+h1 span{display:block;color:var(--gold);font-style:italic;font-size:.72em;margin-top:12px;letter-spacing:-.025em}
+.subtitle{font:300 clamp(12px,2.6vw,16px)/1.7 Arial,sans-serif;letter-spacing:.08em;color:#d5d9e9;margin:22px 0 0;max-width:480px}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#e8c987,transparent);margin:25px auto 0}
+.hint{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d5d9e9b8;white-space:nowrap;pointer-events:none;animation:pulse 2s ease-in-out infinite}
+.controls{position:fixed;top:18px;right:18px;display:flex;gap:9px;z-index:2}
+button{border:1px solid #ffffff35;background:#10162dcc;color:#fff;border-radius:999px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.06em;backdrop-filter:blur(12px);cursor:pointer}
+button:active{transform:scale(.96)}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17213c 0%,#080b1d 72%);transition:opacity .8s ease,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{padding:30px 24px;text-align:center;max-width:440px}
+.intro-card .mini{font:10px Arial,sans-serif;letter-spacing:.4em;color:#e8d5ad}
+.intro-card h2{font-size:clamp(34px,8vw,58px);font-weight:400;margin:18px 0 12px}
+.intro-card p{font:13px/1.7 Arial,sans-serif;color:#c4cbe0;margin:0 auto 25px;max-width:300px}
+#start{padding:14px 25px;border-color:#e8c98799;color:#ffe7b7;background:#ffffff0d;letter-spacing:.17em}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media(max-width:520px){.controls{top:12px;right:12px}.controls button{padding:9px 11px}.content{padding-bottom:90px}.eyebrow{letter-spacing:.3em}.subtitle{max-width:290px}}
+@media(prefers-reduced-motion:reduce){.hint{animation:none}}
 </style>
 </head>
-
 <body>
-
-<div class="app">
-
-    <div class="header">
-        <small>A LITTLE WINTER STORY</small>
-        <h1>Winter Walk ❄</h1>
-        <p>Một buổi chiều mùa đông, cùng nhau đi qua tuyết.</p>
-    </div>
-
-    <div class="scene">
-
-        <button class="pause" id="pause">Ⅱ</button>
-
-        <svg viewBox="0 0 900 500">
-
-            <defs>
-                <linearGradient id="sky" x2="0" y2="1">
-                    <stop stop-color="#f1a17e"/>
-                    <stop offset="0.55" stop-color="#eac3b3"/>
-                    <stop offset="1" stop-color="#c9e0e9"/>
-                </linearGradient>
-            </defs>
-
-            <rect width="900" height="500" fill="url(#sky)"/>
-
-            <circle cx="680" cy="160" r="55"
-                    fill="#ffe5bd"/>
-
-            <!-- Mountains -->
-            <path d="M0 300 L180 210 L330 300
-                     L510 210 L700 300 L900 220
-                     V500 H0Z"
-                  fill="#b7cbd5"/>
-
-            <!-- Snow ground -->
-            <path d="M0 340 Q250 290 450 340
-                     T900 330 V500 H0Z"
-                  fill="#f5fafc"/>
-
-            <path d="M0 420 Q250 380 500 415
-                     T900 400 V500 H0Z"
-                  fill="#dceaf0"/>
-
-            <!-- Trees -->
-            <g stroke="#776e72"
-               stroke-width="7"
-               fill="none"
-               stroke-linecap="round">
-
-                <path d="M110 380 L110 140
-                         M110 220 L55 165
-                         M110 260 L165 185
-                         M110 190 L80 120"/>
-
-                <path d="M790 380 L790 130
-                         M790 230 L735 175
-                         M790 200 L850 140
-                         M790 270 L845 230"/>
-
-            </g>
-
-            <!-- Snowflakes -->
-            <g id="snow"></g>
-
-            <!-- Boy -->
-            <g id="boy" transform="translate(400 405)">
-
-                <g class="walking">
-
-                    <!-- Legs -->
-                    <g class="leg1">
-                        <path d="M-15 -100 L-20 -45 L-35 -5"
-                              stroke="#efc5a9"
-                              stroke-width="14"
-                              fill="none"
-                              stroke-linecap="round"/>
-                        <path d="M-45 -5 L-5 -5 L-10 0 L-45 0"
-                              fill="#fff"/>
-                    </g>
-
-                    <g class="leg2">
-                        <path d="M15 -100 L20 -45 L35 -5"
-                              stroke="#efc5a9"
-                              stroke-width="14"
-                              fill="none"
-                              stroke-linecap="round"/>
-                        <path d="M15 -5 L48 -5 L45 0 L15 0"
-                              fill="#fff"/>
-                    </g>
-
-                    <!-- Body -->
-                    <path d="M-30 -195 Q0 -210 30 -195
-                             L35 -105 Q0 -95 -35 -105Z"
-                          fill="#39aaa3"/>
-
-                    <!-- Arms -->
-                    <path d="M-30 -185 L-45 -145"
-                          stroke="#efc5a9"
-                          stroke-width="13"
-                          stroke-linecap="round"/>
-
-                    <path d="M30 -185 L48 -160 L85 -165"
-                          stroke="#efc5a9"
-                          stroke-width="13"
-                          fill="none"
-                          stroke-linecap="round"/>
-
-                    <circle cx="85" cy="-165" r="7"
-                            fill="#efc5a9"/>
-
-                    <!-- Head -->
-                    <circle cx="0" cy="-225" r="25"
-                            fill="#efc5a9"/>
-
-                    <!-- Santa hat -->
-                    <path d="M-24 -230 Q-25 -255 0 -255
-                             Q25 -255 25 -230
-                             Q0 -240 -24 -230"
-                          fill="#c74646"/>
-
-                    <path d="M-25 -230 Q0 -241 25 -230"
-                          stroke="white"
-                          stroke-width="9"
-                          fill="none"/>
-
-                    <circle cx="22" cy="-252" r="9"
-                            fill="white"/>
-
-                    <circle cx="8" cy="-224" r="2"
-                            fill="#333"/>
-
-                </g>
-            </g>
-
-            <!-- Girl -->
-            <g id="girl" transform="translate(505 405)">
-
-                <g class="walking">
-
-                    <!-- Legs -->
-                    <g class="leg1">
-                        <path d="M-15 -100 L-20 -45 L-35 -5"
-                              stroke="#edc1a9"
-                              stroke-width="13"
-                              fill="none"
-                              stroke-linecap="round"/>
-                        <path d="M-45 -5 L-5 -5 L-10 0 L-45 0"
-                              fill="white"/>
-                    </g>
-
-                    <g class="leg2">
-                        <path d="M15 -100 L20 -45 L35 -5"
-                              stroke="#edc1a9"
-                              stroke-width="13"
-                              fill="none"
-                              stroke-linecap="round"/>
-                        <path d="M15 -5 L48 -5 L45 0 L15 0"
-                              fill="white"/>
-                    </g>
-
-                    <!-- Body -->
-                    <path d="M-30 -195 Q0 -210 30 -195
-                             L35 -105 Q0 -95 -35 -105Z"
-                          fill="#acdcd4"/>
-
-                    <!-- Hair -->
-                    <path d="M-25 -235 Q-40 -205 -35 -145
-                             L-20 -105 L25 -105
-                             L38 -160 L25 -235Z"
-                          fill="#75534d"/>
-
-                    <!-- Arms -->
-                    <path d="M-30 -185 L-45 -145"
-                          stroke="#edc1a9"
-                          stroke-width="12"
-                          stroke-linecap="round"/>
-
-                    <path d="M30 -185 L15 -165 L-85 -165"
-                          stroke="#edc1a9"
-                          stroke-width="12"
-                          fill="none"
-                          stroke-linecap="round"/>
-
-                    <circle cx="-85" cy="-165" r="7"
-                            fill="#edc1a9"/>
-
-                    <!-- Head -->
-                    <circle cx="0" cy="-225" r="24"
-                            fill="#edc1a9"/>
-
-                    <!-- Hair top -->
-                    <path d="M-24 -228 Q-25 -253 0 -254
-                             Q25 -253 25 -228
-                             Q0 -242 -24 -228"
-                          fill="#75534d"/>
-
-                    <!-- Earmuffs -->
-                    <path d="M-28 -239 L-28 -211
-                             M28 -239 L28 -211"
-                          stroke="#fff"
-                          stroke-width="10"
-                          stroke-linecap="round"/>
-
-                    <!-- Scarf -->
-                    <path d="M-20 -200 Q0 -210 20 -200
-                             L24 -175 L-24 -175Z"
-                          fill="#fff"/>
-
-                    <circle cx="8" cy="-224" r="2"
-                            fill="#333"/>
-
-                </g>
-            </g>
-
-            <!-- Height labels -->
-            <g id="boyTag">
-                <rect x="350" y="125" width="100"
-                      height="30" rx="8" fill="#26384c"/>
-                <text id="boyText" x="400" y="145"
-                      fill="white" font-size="14"
-                      text-anchor="middle">168 cm</text>
-            </g>
-
-            <g id="girlTag">
-                <rect x="455" y="145" width="100"
-                      height="30" rx="8" fill="#26384c"/>
-                <text id="girlText" x="505" y="165"
-                      fill="white" font-size="14"
-                      text-anchor="middle">149 cm</text>
-            </g>
-
-        </svg>
-    </div>
-
-    <div class="controls">
-
-        <div class="control">
-            <label>
-                Chiều cao nam
-                <span class="value" id="boyValue">168 cm</span>
-            </label>
-            <input type="range" id="boyHeight"
-                   min="140" max="200" value="168">
-        </div>
-
-        <div class="control">
-            <label>
-                Chiều cao nữ
-                <span class="value" id="girlValue">149 cm</span>
-            </label>
-            <input type="range" id="girlHeight"
-                   min="135" max="190" value="149">
-        </div>
-
-        <div class="control">
-            <label>Tốc độ bước đi</label>
-            <select id="speed">
-                <option value="1.7">Chậm</option>
-                <option value="1" selected>Bình thường</option>
-                <option value="0.58">Nhanh</option>
-            </select>
-        </div>
-
-    </div>
-
-    <div class="footer">
-        ❄ Winter Walk — A little moment together.
-    </div>
-
+<canvas id="sky" aria-label="Bầu trời đêm với pháo hoa"></canvas>
+<div class="vignette"></div>
+<div class="content">
+  <div class="eyebrow">A BRAND NEW CHAPTER · 01.01.2027</div>
+  <h1>Happy New Year<span>2027</span></h1>
+  <p class="subtitle">Mong những điều dịu dàng nhất sẽ tìm đến bạn,<br>và mỗi ngày mới đều có một lý do để mỉm cười.</p>
+  <div class="rule"></div>
 </div>
-
-<style>
-.walking {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: bounce 1s ease-in-out infinite;
-}
-
-.leg1 {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: walk1 1s ease-in-out infinite;
-}
-
-.leg2 {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: walk2 1s ease-in-out infinite;
-}
-
-@keyframes bounce {
-    0%,100% { translate: 0 0; }
-    50% { translate: 0 -3px; }
-}
-
-@keyframes walk1 {
-    0%,100% { transform: rotate(12deg); }
-    50% { transform: rotate(-12deg); }
-}
-
-@keyframes walk2 {
-    0%,100% { transform: rotate(-12deg); }
-    50% { transform: rotate(12deg); }
-}
-</style>
-
+<div class="controls">
+  <button id="burst" type="button">✦ THÊM PHÁO HOA</button>
+  <button id="pause" type="button" aria-label="Tạm dừng hoạt ảnh">Ⅱ</button>
+</div>
+<div class="hint">CHẠM VÀO BẦU TRỜI ĐỂ TẠO PHÁO HOA</div>
+<div id="intro">
+  <div class="intro-card">
+    <div class="mini">TONIGHT · THE SKY IS YOURS</div>
+    <h2>Một đêm thật đặc biệt.</h2>
+    <p>Hãy cùng ngước nhìn bầu trời và bắt đầu năm mới bằng những sắc màu rực rỡ.</p>
+    <button id="start" type="button">MỞ BẦU TRỜI ✧</button>
+  </div>
+</div>
 <script>
-const boyHeight = document.getElementById("boyHeight");
-const girlHeight = document.getElementById("girlHeight");
-
-const boy = document.getElementById("boy");
-const girl = document.getElementById("girl");
-
-const pause = document.getElementById("pause");
-const speed = document.getElementById("speed");
-
-const snow = document.getElementById("snow");
-
-let isPaused = false;
-
-function updateHeight() {
-    const bh = Number(boyHeight.value);
-    const gh = Number(girlHeight.value);
-
-    const bs = bh / 168;
-    const gs = gh / 168;
-
-    boy.setAttribute(
-        "transform",
-        `translate(400 405) scale(${bs})`
-    );
-
-    girl.setAttribute(
-        "transform",
-        `translate(505 405) scale(${gs})`
-    );
-
-    document.getElementById("boyText").textContent =
-        bh + " cm";
-
-    document.getElementById("girlText").textContent =
-        gh + " cm";
-
-    document.getElementById("boyValue").textContent =
-        bh + " cm";
-
-    document.getElementById("girlValue").textContent =
-        gh + " cm";
-
-    document.getElementById("boyTag").setAttribute(
-        "transform",
-        `translate(0 ${-260 * (bs - 1)})`
-    );
-
-    document.getElementById("girlTag").setAttribute(
-        "transform",
-        `translate(0 ${-260 * (gs - 1)})`
-    );
-}
-
-function updateSpeed() {
-    document.querySelectorAll(".walking, .leg1, .leg2")
-        .forEach(el => {
-            el.style.animationDuration =
-                speed.value + "s";
-        });
-}
-
-function toggleAnimation() {
-    isPaused = !isPaused;
-
-    document.querySelectorAll("*").forEach(el => {
-        if (el.style.animationName) {
-            el.style.animationPlayState =
-                isPaused ? "paused" : "running";
-        }
-    });
-
-    pause.textContent = isPaused ? "▶" : "Ⅱ";
-}
-
-boyHeight.addEventListener("input", updateHeight);
-girlHeight.addEventListener("input", updateHeight);
-speed.addEventListener("change", updateSpeed);
-pause.addEventListener("click", toggleAnimation);
-
-// Snowfall
-for (let i = 0; i < 65; i++) {
-    const flake = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "circle"
-    );
-
-    flake.setAttribute("cx", Math.random() * 900);
-    flake.setAttribute("cy", Math.random() * 500);
-    flake.setAttribute("r", Math.random() * 2.5 + 1);
-    flake.setAttribute("fill", "white");
-    flake.setAttribute("opacity", Math.random() * 0.7 + 0.3);
-
-    snow.appendChild(flake);
-
-    const anim = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "animate"
-    );
-
-    anim.setAttribute("attributeName", "cy");
-    anim.setAttribute("from", "-20");
-    anim.setAttribute("to", "520");
-    anim.setAttribute("dur", (Math.random() * 5 + 5) + "s");
-    anim.setAttribute("repeatCount", "indefinite");
-
-    flake.appendChild(anim);
-}
-
-updateHeight();
-updateSpeed();
+(() => {
+  const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+  const intro=document.getElementById('intro');
+  const pauseBtn=document.getElementById('pause');
+  let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0;
+  const fireworks=[],particles=[],stars=[];
+  const colors=['#ffd98a','#ff9b85','#b9a7ff','#8de1dc','#fff0c2','#ff80b7','#9bc7ff'];
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+    canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars.length=0;for(let i=0;i<Math.floor(w*h/8500);i++)stars.push({x:Math.random()*w,y:Math.random()*h*.72,r:rand(.35,1.35),a:rand(.25,.8),phase:rand(0,6)});
+  }
+  function launch(x=rand(w*.15,w*.85),y=rand(h*.13,h*.55)){
+    const sx=rand(w*.2,w*.8),sy=h+8;
+    fireworks.push({x:sx,y:sy,tx:x,ty:y,v:rand(5.2,7.8),color:colors[Math.floor(Math.random()*colors.length)],trail:[]});
+  }
+  function explode(x,y,color){
+    const count=Math.floor(rand(55,95)),type=Math.random();
+    for(let i=0;i<count;i++){
+      const angle=Math.PI*2*i/count+rand(-.04,.04),speed=type>.72?rand(1.2,3.5):rand(1.8,5.2);
+      particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:rand(55,105),max:100,size:rand(.8,2.1),color,gravity:.035,drag:.986,twinkle:Math.random()>.75});
+    }
+    for(let i=0;i<18;i++)particles.push({x,y,px:x,py:y,vx:rand(-1.8,1.8),vy:rand(-1.8,1.8),life:rand(18,35),max:35,size:rand(.6,1.3),color:'#fff4d5',gravity:.02,drag:.97,twinkle:true});
+  }
+  function frame(t){
+    if(!paused){
+      const dt=Math.min((t-last)/16.67||1,2);last=t;
+      ctx.clearRect(0,0,w,h);
+      const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#080b1d');bg.addColorStop(.58,'#111a35');bg.addColorStop(1,'#18213a');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+      for(const s of stars){s.phase+=.018*dt;ctx.globalAlpha=s.a*(.65+.35*Math.sin(s.phase));ctx.fillStyle='#e5eaff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+      // distant city silhouette
+      ctx.fillStyle='#080d20';
+      let x=0;while(x<w){const bw=rand(18,43),bh=rand(25,75);ctx.fillRect(x,h-bh,bw,bh);x+=bw+rand(2,7)}
+      // warm windows
+      for(let i=0;i<Math.floor(w/12);i++){const wx=rand(0,w),wy=rand(h-65,h-12);ctx.fillStyle=Math.random()>.5?'#e5bd7550':'#9db9d833';ctx.fillRect(wx,wy,2,3)}
+      autoTimer+=dt;if(autoTimer>34){launch();autoTimer=0}
+      for(let i=fireworks.length-1;i>=0;i--){
+        const f=fireworks[i];const dx=f.tx-f.x,dy=f.ty-f.y,dist=Math.hypot(dx,dy);
+        f.x+=dx/dist*f.v*dt;f.y+=dy/dist*f.v*dt;
+        ctx.strokeStyle=f.color;ctx.globalAlpha=.7;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(f.x,f.y+10);ctx.lineTo(f.x,f.y);ctx.stroke();ctx.globalAlpha=1;
+        if(dist<f.v*dt+5){explode(f.x,f.y,f.color);fireworks.splice(i,1)}
+      }
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(p.drag,dt);p.vy=p.vy*Math.pow(p.drag,dt)+p.gravity*dt;p.life-=dt;
+        if(p.life<=0){particles.splice(i,1);continue}
+        ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+        if(p.twinkle&&Math.random()>.88){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,1.5,1.5)}
+      }ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(frame);
+  }
+  function begin(){intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
+  document.getElementById('start').addEventListener('click',begin);
+  document.getElementById('burst').addEventListener('click',()=>{for(let i=0;i<3;i++)setTimeout(()=>launch(),i*180)});
+  pauseBtn.addEventListener('click',()=>{paused=!paused;pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',paused?'Tiếp tục hoạt ảnh':'Tạm dừng hoạt ảnh');if(!paused)last=performance.now()});
+  canvas.addEventListener('pointerdown',e=>{if(!intro.classList.contains('hide'))return;launch(e.clientX,Math.min(e.clientY,h*.72))});
+  window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
 </script>
-
 </body>
 </html>
