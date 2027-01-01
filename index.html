@@ -184,7 +184,7 @@ button:active{transform:scale(.96)}
     const fadeOut=Math.min(1,Math.max(0,(end-time)/1.5));
     const alpha=Math.min(fadeIn,fadeOut)*.72;
     if(alpha<=.01)return;
-    const fontSize=Math.min(23,Math.max(14,w*.038));
+    let fontSize=Math.min(23,Math.max(14,w*.038));
     ctx.save();
     ctx.globalAlpha=alpha;
     ctx.textAlign='center';
