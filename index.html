@@ -71,17 +71,52 @@ button:active{transform:scale(.96)}
     canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
     stars.length=0;for(let i=0;i<Math.floor(w*h/8500);i++)stars.push({x:Math.random()*w,y:Math.random()*h*.72,r:rand(.35,1.35),a:rand(.25,.8),phase:rand(0,6)});
   }
-  function launch(x=rand(w*.15,w*.85),y=rand(h*.13,h*.55)){
+  function launch(x=rand(w*.12,w*.88),y=rand(h*.07,h*.39)){
     const sx=rand(w*.2,w*.8),sy=h+8;
     fireworks.push({x:sx,y:sy,tx:x,ty:y,v:rand(5.2,7.8),color:colors[Math.floor(Math.random()*colors.length)],trail:[]});
   }
   function explode(x,y,color){
-    const count=Math.floor(rand(55,95)),type=Math.random();
+    const count=Math.floor(rand(115,175)),type=Math.random();
     for(let i=0;i<count;i++){
-      const angle=Math.PI*2*i/count+rand(-.04,.04),speed=type>.72?rand(1.2,3.5):rand(1.8,5.2);
-      particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:rand(55,105),max:100,size:rand(.8,2.1),color,gravity:.035,drag:.986,twinkle:Math.random()>.75});
+      const angle=Math.PI*2*i/count+rand(-.04,.04),speed=type>.72?rand(1.8,4.1):rand(2.4,6.2);
+      particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:rand(75,135),max:130,size:rand(1.1,2.8),color,gravity:.025,drag:.989,twinkle:Math.random()>.75});
     }
     for(let i=0;i<18;i++)particles.push({x,y,px:x,py:y,vx:rand(-1.8,1.8),vy:rand(-1.8,1.8),life:rand(18,35),max:35,size:rand(.6,1.3),color:'#fff4d5',gravity:.02,drag:.97,twinkle:true});
+  }
+  function drawCouple(){
+    // Two people seen from behind, standing close and watching the fireworks.
+    const base=h-8,scale=Math.min(w/390,1.12),mid=w/2;
+    ctx.save();ctx.translate(mid,base);ctx.scale(scale,scale);
+    // soft pool of reflected firework light
+    const glow=ctx.createRadialGradient(0,-10,4,0,-10,155);
+    glow.addColorStop(0,'rgba(255,205,135,.20)');glow.addColorStop(1,'rgba(255,205,135,0)');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(0,-10,155,38,0,0,Math.PI*2);ctx.fill();
+    // left person
+    ctx.fillStyle='#080b18';
+    ctx.beginPath();ctx.ellipse(-43,-119,20,23,-.12,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-62,-122);ctx.quadraticCurveTo(-65,-151,-43,-151);ctx.quadraticCurveTo(-20,-149,-22,-119);ctx.quadraticCurveTo(-35,-132,-62,-122);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-68,-98);ctx.quadraticCurveTo(-65,-112,-48,-113);ctx.lineTo(-35,-113);ctx.quadraticCurveTo(-17,-110,-14,-96);ctx.lineTo(-3,-35);ctx.quadraticCurveTo(-42,-23,-82,-36);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-70,-91);ctx.lineTo(-88,-49);ctx.quadraticCurveTo(-91,-43,-96,-48);ctx.lineTo(-82,-99);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-23,-91);ctx.lineTo(-5,-57);ctx.quadraticCurveTo(0,-51,6,-57);ctx.lineTo(-11,-101);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-67,-39);ctx.lineTo(-63,0);ctx.lineTo(-43,0);ctx.lineTo(-43,-38);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-42,-39);ctx.lineTo(-34,0);ctx.lineTo(-16,0);ctx.lineTo(-23,-38);ctx.closePath();ctx.fill();
+    // right person, slightly shorter, holding the other's hand
+    ctx.beginPath();ctx.ellipse(43,-105,18,21,.1,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(43,-107,20,Math.PI*1.05,Math.PI*2.05);ctx.fill();
+    ctx.beginPath();ctx.moveTo(22,-88);ctx.quadraticCurveTo(25,-101,42,-101);ctx.quadraticCurveTo(62,-100,65,-86);ctx.lineTo(78,-34);ctx.quadraticCurveTo(43,-22,10,-35);ctx.closePath();ctx.fill();
+    // long hair silhouette
+    ctx.beginPath();ctx.moveTo(25,-115);ctx.quadraticCurveTo(16,-91,24,-65);ctx.lineTo(30,-66);ctx.lineTo(31,-101);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(59,-115);ctx.quadraticCurveTo(70,-88,63,-61);ctx.lineTo(57,-65);ctx.lineTo(54,-101);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(22,-83);ctx.lineTo(5,-56);ctx.quadraticCurveTo(2,-51,-4,-55);ctx.lineTo(12,-94);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(62,-82);ctx.lineTo(78,-48);ctx.lineTo(84,-52);ctx.lineTo(72,-94);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(21,-36);ctx.lineTo(24,0);ctx.lineTo(42,0);ctx.lineTo(43,-36);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(44,-36);ctx.lineTo(48,0);ctx.lineTo(67,0);ctx.lineTo(62,-36);ctx.closePath();ctx.fill();
+    // joined hands
+    ctx.beginPath();ctx.arc(2,-54,5,0,Math.PI*2);ctx.fill();
+    // subtle coat highlights
+    ctx.strokeStyle='rgba(220,205,180,.18)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(-48,-102);ctx.lineTo(-44,-38);ctx.moveTo(43,-91);ctx.lineTo(43,-37);ctx.stroke();
+    ctx.restore();
   }
   function frame(t){
     if(!paused){
@@ -94,7 +129,7 @@ button:active{transform:scale(.96)}
       let x=0;while(x<w){const bw=rand(18,43),bh=rand(25,75);ctx.fillRect(x,h-bh,bw,bh);x+=bw+rand(2,7)}
       // warm windows
       for(let i=0;i<Math.floor(w/12);i++){const wx=rand(0,w),wy=rand(h-65,h-12);ctx.fillStyle=Math.random()>.5?'#e5bd7550':'#9db9d833';ctx.fillRect(wx,wy,2,3)}
-      autoTimer+=dt;if(autoTimer>34){launch();autoTimer=0}
+      autoTimer+=dt;if(autoTimer>23){launch();autoTimer=0}
       for(let i=fireworks.length-1;i>=0;i--){
         const f=fireworks[i];const dx=f.tx-f.x,dy=f.ty-f.y,dist=Math.hypot(dx,dy);
         f.x+=dx/dist*f.v*dt;f.y+=dy/dist*f.v*dt;
@@ -104,9 +139,9 @@ button:active{transform:scale(.96)}
       for(let i=particles.length-1;i>=0;i--){
         const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(p.drag,dt);p.vy=p.vy*Math.pow(p.drag,dt)+p.gravity*dt;p.life-=dt;
         if(p.life<=0){particles.splice(i,1);continue}
-        ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+        ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
         if(p.twinkle&&Math.random()>.88){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,1.5,1.5)}
-      }ctx.globalAlpha=1;
+      }ctx.globalAlpha=1;ctx.shadowBlur=0;drawCouple();
     }
     requestAnimationFrame(frame);
   }
