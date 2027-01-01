@@ -30,8 +30,7 @@ h1 span{display:block;color:var(--gold);font-style:italic;font-size:.72em;margin
 @keyframes loveDrift{0%{transform:translate3d(-110vw,0,0);opacity:0}8%{opacity:.72}88%{opacity:.65}100%{transform:translate3d(110vw,0,0);opacity:0}}
 @media(max-width:520px){.love-note{font-size:12px;letter-spacing:.03em}.love-note:nth-child(3){top:45%}.love-note:nth-child(4){top:60%}}
 @media(prefers-reduced-motion:reduce){.love-note{animation:none;display:none}}
-.controls{position:fixed;top:18px;right:18px;display:flex;gap:9px;z-index:2}
-button{border:1px solid #ffffff35;background:#10162dcc;color:#fff;border-radius:999px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.06em;backdrop-filter:blur(12px);cursor:pointer}
+button{border:1px solid #e8c98799;background:#ffffff0d;color:#ffe7b7;border-radius:999px;padding:14px 25px;font:11px Arial,sans-serif;letter-spacing:.17em;backdrop-filter:blur(12px);cursor:pointer}
 button:active{transform:scale(.96)}
 #intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at center,#17213c 0%,#080b1d 72%);transition:opacity .8s ease,visibility .8s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -41,7 +40,7 @@ button:active{transform:scale(.96)}
 .intro-card p{font:13px/1.7 Arial,sans-serif;color:#c4cbe0;margin:0 auto 25px;max-width:300px}
 #start{padding:14px 25px;border-color:#e8c98799;color:#ffe7b7;background:#ffffff0d;letter-spacing:.17em}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@media(max-width:520px){.controls{top:12px;right:12px}.controls button{padding:9px 11px}.content{padding-bottom:90px}.eyebrow{letter-spacing:.3em}.subtitle{max-width:290px}}
+@media(max-width:520px){.content{padding-bottom:90px}.eyebrow{letter-spacing:.3em}.subtitle{max-width:290px}}
 @media(prefers-reduced-motion:reduce){.hint{animation:none}}
 </style>
 </head>
@@ -52,13 +51,8 @@ button:active{transform:scale(.96)}
   <span class="love-note">Chúc em một năm mới thật bình yên ✧</span>
   <span class="love-note">Mong mọi điều dịu dàng sẽ tìm đến em ♡</span>
   <span class="love-note">Cảm ơn em vì đã xuất hiện trong năm vừa qua ✦</span>
-  <span class="love-note">Mong nụ cười luôn ở lại trên môi cậu</span>
+  <span class="love-note">Mong nụ cười luôn ở lại trên môi em</span>
   <span class="love-note">Gửi em thật nhiều điều tốt đẹp dưới bầu trời này</span>
-</div>
-<div class="controls">
-  <button id="burst" type="button">✦ THÊM PHÁO HOA</button>
-  <button id="sound" type="button" aria-pressed="false">♫ ÂM THANH: TẮT</button>
-  <button id="pause" type="button" aria-label="Tạm dừng hoạt ảnh">Ⅱ</button>
 </div>
 <div id="intro">
   <div class="intro-card">
@@ -72,8 +66,7 @@ button:active{transform:scale(.96)}
 (() => {
   const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
   const intro=document.getElementById('intro');
-  const pauseBtn=document.getElementById('pause');
-  let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0,audioCtx=null,soundOn=false,soundReady=false;
+  let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0,audioCtx=null,soundOn=true,soundReady=false;
   const fireworks=[],particles=[],stars=[],shootingStars=[],cityBuildings=[],cityWindows=[];
   const colors=['#ffd98a','#ff9b85','#b9a7ff','#8de1dc','#fff0c2','#ff80b7','#9bc7ff'];
   const rand=(a,b)=>Math.random()*(b-a)+a;
@@ -224,12 +217,8 @@ button:active{transform:scale(.96)}
     }
     requestAnimationFrame(frame);
   }
-  function begin(){initAudio();intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
+  function begin(){initAudio();soundOn=true;intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
   document.getElementById('start').addEventListener('click',begin);
-  document.getElementById('burst').addEventListener('click',()=>{initAudio();for(let i=0;i<3;i++)setTimeout(()=>launch(),i*180)});
-  const soundBtn=document.getElementById('sound');
-  soundBtn.addEventListener('click',()=>{initAudio();soundOn=!soundOn;soundBtn.textContent=soundOn?'♫ ÂM THANH: BẬT':'♫ ÂM THANH: TẮT';soundBtn.setAttribute('aria-pressed',String(soundOn));if(soundOn)playFirework()});
-  pauseBtn.addEventListener('click',()=>{paused=!paused;pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',paused?'Tiếp tục hoạt ảnh':'Tạm dừng hoạt ảnh');if(!paused)last=performance.now()});
   canvas.addEventListener('pointerdown',e=>{if(!intro.classList.contains('hide'))return;launch(e.clientX,Math.min(e.clientY,h*.72))});
   window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
