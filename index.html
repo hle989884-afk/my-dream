@@ -19,6 +19,17 @@ h1 span{display:block;color:var(--gold);font-style:italic;font-size:.72em;margin
 .subtitle{font:300 clamp(12px,2.6vw,16px)/1.7 Arial,sans-serif;letter-spacing:.08em;color:#d5d9e9;margin:22px 0 0;max-width:480px}
 .subtitle .amp{display:inline;color:#ffe3a1;font-size:1em;margin:0 8px}.subtitle small{display:inline-block;margin-top:10px;font-size:.78em;letter-spacing:.04em;color:#c1c9df}.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#e8c987,transparent);margin:25px auto 0}
 .hint{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d5d9e9b8;white-space:nowrap;pointer-events:none;animation:pulse 2s ease-in-out infinite}
+
+.love-notes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.love-note{position:absolute;left:0;white-space:nowrap;color:#ffe8c4;font:italic clamp(13px,2vw,18px) Georgia,serif;letter-spacing:.08em;text-shadow:0 0 14px #ffc97888,0 2px 8px #0009;opacity:0;animation:loveDrift var(--duration,24s) linear infinite;animation-delay:var(--delay,0s)}
+.love-note:nth-child(1){top:20%;--duration:27s;--delay:-4s}
+.love-note:nth-child(2){top:34%;--duration:31s;--delay:-17s;color:#d9e6ff}
+.love-note:nth-child(3){top:49%;--duration:29s;--delay:-10s}
+.love-note:nth-child(4){top:63%;--duration:33s;--delay:-23s;color:#f4d8ed}
+.love-note:nth-child(5){top:76%;--duration:30s;--delay:-15s}
+@keyframes loveDrift{0%{transform:translate3d(-110vw,0,0);opacity:0}8%{opacity:.72}88%{opacity:.65}100%{transform:translate3d(110vw,0,0);opacity:0}}
+@media(max-width:520px){.love-note{font-size:12px;letter-spacing:.03em}.love-note:nth-child(3){top:45%}.love-note:nth-child(4){top:60%}}
+@media(prefers-reduced-motion:reduce){.love-note{animation:none;display:none}}
 .controls{position:fixed;top:18px;right:18px;display:flex;gap:9px;z-index:2}
 button{border:1px solid #ffffff35;background:#10162dcc;color:#fff;border-radius:999px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.06em;backdrop-filter:blur(12px);cursor:pointer}
 button:active{transform:scale(.96)}
@@ -37,6 +48,13 @@ button:active{transform:scale(.96)}
 <body>
 <canvas id="sky" aria-label="Bầu trời đêm với pháo hoa"></canvas>
 <div class="vignette"></div>
+<div class="love-notes" aria-hidden="true">
+  <span class="love-note">Chúc cậu một năm mới thật bình yên ✧</span>
+  <span class="love-note">Mong mọi điều dịu dàng sẽ tìm đến cậu ♡</span>
+  <span class="love-note">Cảm ơn vì đã xuất hiện trong năm vừa qua ✦</span>
+  <span class="love-note">Mong nụ cười luôn ở lại trên môi cậu</span>
+  <span class="love-note">Gửi cậu thật nhiều điều tốt đẹp dưới bầu trời này</span>
+</div>
 <div class="controls">
   <button id="burst" type="button">✦ THÊM PHÁO HOA</button>
   <button id="sound" type="button" aria-pressed="false">♫ ÂM THANH: TẮT</button>
