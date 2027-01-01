@@ -121,7 +121,8 @@ button:active{transform:scale(.96)}
     ctx.beginPath();ctx.moveTo(-23,-91);ctx.lineTo(-5,-57);ctx.quadraticCurveTo(0,-51,6,-57);ctx.lineTo(-11,-101);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(-67,-39);ctx.lineTo(-63,0);ctx.lineTo(-43,0);ctx.lineTo(-43,-38);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(-42,-39);ctx.lineTo(-34,0);ctx.lineTo(-16,0);ctx.lineTo(-23,-38);ctx.closePath();ctx.fill();
-    // right person, slightly shorter, holding the other's hand
+    // Hoàng Vũ is taller; scale his silhouette upward from the feet.
+    ctx.save();ctx.translate(43,0);ctx.scale(1.24,1.24);ctx.translate(-43,0);
     ctx.beginPath();ctx.ellipse(43,-105,18,21,.1,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.arc(43,-107,20,Math.PI*1.05,Math.PI*2.05);ctx.fill();
     ctx.beginPath();ctx.moveTo(22,-88);ctx.quadraticCurveTo(25,-101,42,-101);ctx.quadraticCurveTo(62,-100,65,-86);ctx.lineTo(78,-34);ctx.quadraticCurveTo(43,-22,10,-35);ctx.closePath();ctx.fill();
@@ -132,6 +133,7 @@ button:active{transform:scale(.96)}
     ctx.beginPath();ctx.moveTo(62,-82);ctx.lineTo(78,-48);ctx.lineTo(84,-52);ctx.lineTo(72,-94);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(21,-36);ctx.lineTo(24,0);ctx.lineTo(42,0);ctx.lineTo(43,-36);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(44,-36);ctx.lineTo(48,0);ctx.lineTo(67,0);ctx.lineTo(62,-36);ctx.closePath();ctx.fill();
+    ctx.restore();
     // joined hands
     ctx.beginPath();ctx.arc(2,-54,5,0,Math.PI*2);ctx.fill();
     // subtle coat highlights
@@ -140,7 +142,7 @@ button:active{transform:scale(.96)}
     // Names are attached to each silhouette, not floating in the sky.
     ctx.textAlign='center';ctx.font='italic 13px Georgia,serif';ctx.shadowColor='#ffd98a';ctx.shadowBlur=12;
     ctx.fillStyle='#ffe8b8';ctx.fillText('Tú Anh',-43,-163);
-    ctx.fillText('Hoàng Vũ',43,-148);
+    ctx.fillText('Hoàng Vũ',43,-170);
     ctx.restore();
   }
   function frame(t){
