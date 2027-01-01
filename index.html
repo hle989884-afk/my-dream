@@ -46,6 +46,8 @@ button:active{transform:scale(.96)}
 </head>
 <body>
 <canvas id="sky" aria-label="Bầu trời đêm với pháo hoa"></canvas>
+<!-- Đặt file nhạc tên nguoidautien.mp3 cùng thư mục với index.html -->
+<audio id="bgMusic" src="./nguoidautien.mp3" preload="auto" loop></audio>
 <div class="vignette"></div>
 <div class="love-notes" aria-hidden="true">
   <span class="love-note">Chúc em một năm mới thật bình yên ✧</span>
@@ -66,6 +68,8 @@ button:active{transform:scale(.96)}
 (() => {
   const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
   const intro=document.getElementById('intro');
+  const bgMusic=document.getElementById('bgMusic');
+  bgMusic.volume=0.48;
   let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0,audioCtx=null,soundOn=true,soundReady=false;
   const fireworks=[],particles=[],stars=[],shootingStars=[],cityBuildings=[],cityWindows=[];
   const colors=['#ffd98a','#ff9b85','#b9a7ff','#8de1dc','#fff0c2','#ff80b7','#9bc7ff'];
@@ -217,7 +221,12 @@ button:active{transform:scale(.96)}
     }
     requestAnimationFrame(frame);
   }
-  function begin(){initAudio();soundOn=true;intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
+  function begin(){
+    initAudio();soundOn=true;intro.classList.add('hide');
+    // Nhạc bắt đầu sau thao tác nhấn nút để tương thích chính sách autoplay trên điện thoại.
+    bgMusic.play().catch(()=>console.warn('Chưa tìm thấy nguoidautien.mp3 hoặc trình duyệt chưa cho phép phát nhạc.'));
+    for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260);
+  }
   document.getElementById('start').addEventListener('click',begin);
   canvas.addEventListener('pointerdown',e=>{if(!intro.classList.contains('hide'))return;launch(e.clientX,Math.min(e.clientY,h*.72))});
   window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
