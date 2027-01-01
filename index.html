@@ -17,7 +17,7 @@ body{color:#fff}
 h1{font-weight:400;font-size:clamp(42px,10vw,94px);line-height:.98;letter-spacing:-.045em;margin:0;text-shadow:0 0 35px #f6c76b55,0 3px 20px #0008}
 h1 span{display:block;color:var(--gold);font-style:italic;font-size:.72em;margin-top:12px;letter-spacing:-.025em}
 .subtitle{font:300 clamp(12px,2.6vw,16px)/1.7 Arial,sans-serif;letter-spacing:.08em;color:#d5d9e9;margin:22px 0 0;max-width:480px}
-.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#e8c987,transparent);margin:25px auto 0}
+.subtitle .amp{display:inline;color:#ffe3a1;font-size:1em;margin:0 8px}.subtitle small{display:inline-block;margin-top:10px;font-size:.78em;letter-spacing:.04em;color:#c1c9df}.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,#e8c987,transparent);margin:25px auto 0}
 .hint{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d5d9e9b8;white-space:nowrap;pointer-events:none;animation:pulse 2s ease-in-out infinite}
 .controls{position:fixed;top:18px;right:18px;display:flex;gap:9px;z-index:2}
 button{border:1px solid #ffffff35;background:#10162dcc;color:#fff;border-radius:999px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.06em;backdrop-filter:blur(12px);cursor:pointer}
@@ -40,11 +40,12 @@ button:active{transform:scale(.96)}
 <div class="content">
   <div class="eyebrow">A BRAND NEW CHAPTER · 01.01.2027</div>
   <h1>Happy New Year<span>2027</span></h1>
-  <p class="subtitle">Mong những điều dịu dàng nhất sẽ tìm đến bạn,<br>và mỗi ngày mới đều có một lý do để mỉm cười.</p>
+  <p class="subtitle">Tú Anh <span class="amp">✦</span> Hoàng Vũ<br><small>Một bầu trời, hai người, và thật nhiều điều ước.</small></p>
   <div class="rule"></div>
 </div>
 <div class="controls">
   <button id="burst" type="button">✦ THÊM PHÁO HOA</button>
+  <button id="sound" type="button" aria-pressed="false">♫ ÂM THANH: TẮT</button>
   <button id="pause" type="button" aria-label="Tạm dừng hoạt ảnh">Ⅱ</button>
 </div>
 <div class="hint">CHẠM VÀO BẦU TRỜI ĐỂ TẠO PHÁO HOA</div>
@@ -61,7 +62,7 @@ button:active{transform:scale(.96)}
   const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
   const intro=document.getElementById('intro');
   const pauseBtn=document.getElementById('pause');
-  let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0;
+  let w=0,h=0,dpr=1,paused=false,last=0,autoTimer=0,audioCtx=null,soundOn=false,soundReady=false;
   const fireworks=[],particles=[],stars=[];
   const colors=['#ffd98a','#ff9b85','#b9a7ff','#8de1dc','#fff0c2','#ff80b7','#9bc7ff'];
   const rand=(a,b)=>Math.random()*(b-a)+a;
@@ -75,8 +76,31 @@ button:active{transform:scale(.96)}
     const sx=rand(w*.2,w*.8),sy=h+8;
     fireworks.push({x:sx,y:sy,tx:x,ty:y,v:rand(5.2,7.8),color:colors[Math.floor(Math.random()*colors.length)],trail:[]});
   }
+
+  function initAudio(){
+    if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC()}
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    soundReady=true;
+  }
+  function playFirework(){
+    if(!soundOn||!audioCtx||audioCtx.state!=='running')return;
+    const now=audioCtx.currentTime;
+    // A soft rising whistle followed by a warm, short burst.
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(260,now);
+    osc.frequency.exponentialRampToValueAtTime(920,now+.48);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.12);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.55);
+    osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.56);
+    const length=Math.floor(audioCtx.sampleRate*.32),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+    const noise=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),ng=audioCtx.createGain();
+    noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(2400,now);
+    ng.gain.setValueAtTime(.0001,now+.38);ng.gain.exponentialRampToValueAtTime(.11,now+.42);ng.gain.exponentialRampToValueAtTime(.0001,now+.72);
+    noise.connect(filter);filter.connect(ng);ng.connect(audioCtx.destination);noise.start(now+.38);noise.stop(now+.73);
+  }
   function explode(x,y,color){
-    const count=Math.floor(rand(115,175)),type=Math.random();
+    playFirework();\n    const count=Math.floor(rand(115,175)),type=Math.random();
     for(let i=0;i<count;i++){
       const angle=Math.PI*2*i/count+rand(-.04,.04),speed=type>.72?rand(1.8,4.1):rand(2.4,6.2);
       particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:rand(75,135),max:130,size:rand(1.1,2.8),color,gravity:.025,drag:.989,twinkle:Math.random()>.75});
@@ -145,9 +169,9 @@ button:active{transform:scale(.96)}
     }
     requestAnimationFrame(frame);
   }
-  function begin(){intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
+  function begin(){initAudio();intro.classList.add('hide');for(let i=0;i<4;i++)setTimeout(()=>launch(rand(w*.2,w*.8),rand(h*.15,h*.5)),i*260)}
   document.getElementById('start').addEventListener('click',begin);
-  document.getElementById('burst').addEventListener('click',()=>{for(let i=0;i<3;i++)setTimeout(()=>launch(),i*180)});
+  document.getElementById('burst').addEventListener('click',()=>{initAudio();for(let i=0;i<3;i++)setTimeout(()=>launch(),i*180)});\n  const soundBtn=document.getElementById('sound');\n  soundBtn.addEventListener('click',()=>{initAudio();soundOn=!soundOn;soundBtn.textContent=soundOn?'♫ ÂM THANH: BẬT':'♫ ÂM THANH: TẮT';soundBtn.setAttribute('aria-pressed',String(soundOn));if(soundOn)playFirework()});
   pauseBtn.addEventListener('click',()=>{paused=!paused;pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',paused?'Tiếp tục hoạt ảnh':'Tạm dừng hoạt ảnh');if(!paused)last=performance.now()});
   canvas.addEventListener('pointerdown',e=>{if(!intro.classList.contains('hide'))return;launch(e.clientX,Math.min(e.clientY,h*.72))});
   window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
