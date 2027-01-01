@@ -49,11 +49,11 @@ button:active{transform:scale(.96)}
 <canvas id="sky" aria-label="Bầu trời đêm với pháo hoa"></canvas>
 <div class="vignette"></div>
 <div class="love-notes" aria-hidden="true">
-  <span class="love-note">Chúc cậu một năm mới thật bình yên ✧</span>
-  <span class="love-note">Mong mọi điều dịu dàng sẽ tìm đến cậu ♡</span>
-  <span class="love-note">Cảm ơn vì đã xuất hiện trong năm vừa qua ✦</span>
+  <span class="love-note">Chúc em một năm mới thật bình yên ✧</span>
+  <span class="love-note">Mong mọi điều dịu dàng sẽ tìm đến em ♡</span>
+  <span class="love-note">Cảm ơn em vì đã xuất hiện trong năm vừa qua ✦</span>
   <span class="love-note">Mong nụ cười luôn ở lại trên môi cậu</span>
-  <span class="love-note">Gửi cậu thật nhiều điều tốt đẹp dưới bầu trời này</span>
+  <span class="love-note">Gửi em thật nhiều điều tốt đẹp dưới bầu trời này</span>
 </div>
 <div class="controls">
   <button id="burst" type="button">✦ THÊM PHÁO HOA</button>
@@ -99,19 +99,49 @@ button:active{transform:scale(.96)}
   function playFirework(){
     if(!soundOn||!audioCtx||audioCtx.state!=='running')return;
     const now=audioCtx.currentTime;
-    // A soft rising whistle followed by a warm, short burst.
-    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-    osc.type='sine';osc.frequency.setValueAtTime(260,now);
-    osc.frequency.exponentialRampToValueAtTime(920,now+.48);
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.12);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.55);
-    osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.56);
-    const length=Math.floor(audioCtx.sampleRate*.32),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
-    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+    const master=audioCtx.createGain();master.gain.value=.72;master.connect(audioCtx.destination);
+
+    // Distant launch whistle: a gentle rising tone that fades before the burst.
+    const whistle=audioCtx.createOscillator(),wg=audioCtx.createGain(),wf=audioCtx.createBiquadFilter();
+    whistle.type='sine';whistle.frequency.setValueAtTime(170,now);
+    whistle.frequency.exponentialRampToValueAtTime(1050,now+.62);
+    wf.type='lowpass';wf.frequency.value=1500;
+    wg.gain.setValueAtTime(.0001,now);wg.gain.exponentialRampToValueAtTime(.045,now+.18);
+    wg.gain.exponentialRampToValueAtTime(.0001,now+.72);
+    whistle.connect(wf);wf.connect(wg);wg.connect(master);whistle.start(now);whistle.stop(now+.74);
+
+    // A low, soft boom layered under the brighter crackling burst.
+    const boom=audioCtx.createOscillator(),bg=audioCtx.createGain(),bf=audioCtx.createBiquadFilter();
+    boom.type='sine';boom.frequency.setValueAtTime(105,now+.56);
+    boom.frequency.exponentialRampToValueAtTime(38,now+1.05);
+    bf.type='lowpass';bf.frequency.value=190;
+    bg.gain.setValueAtTime(.0001,now+.55);bg.gain.exponentialRampToValueAtTime(.19,now+.59);
+    bg.gain.exponentialRampToValueAtTime(.0001,now+1.2);
+    boom.connect(bf);bf.connect(bg);bg.connect(master);boom.start(now+.55);boom.stop(now+1.22);
+
+    // Broadband air burst, followed by many tiny irregular crackles.
+    const length=Math.floor(audioCtx.sampleRate*.85);
+    const buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++){
+      const t=i/length;
+      data[i]=(Math.random()*2-1)*Math.pow(1-t,1.7);
+    }
     const noise=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),ng=audioCtx.createGain();
-    noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(2400,now);
-    ng.gain.setValueAtTime(.0001,now+.38);ng.gain.exponentialRampToValueAtTime(.11,now+.42);ng.gain.exponentialRampToValueAtTime(.0001,now+.72);
-    noise.connect(filter);filter.connect(ng);ng.connect(audioCtx.destination);noise.start(now+.38);noise.stop(now+.73);
+    noise.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(1250,now+.55);filter.Q.value=.65;
+    ng.gain.setValueAtTime(.0001,now+.55);ng.gain.exponentialRampToValueAtTime(.12,now+.59);
+    ng.gain.exponentialRampToValueAtTime(.0001,now+1.42);
+    noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now+.55);noise.stop(now+1.44);
+
+    for(let i=0;i<13;i++){
+      const at=now+.62+Math.random()*.62;
+      const pop=audioCtx.createOscillator(),pg=audioCtx.createGain();
+      pop.type='triangle';pop.frequency.setValueAtTime(rand(650,2100),at);
+      pop.frequency.exponentialRampToValueAtTime(rand(180,420),at+.045);
+      pg.gain.setValueAtTime(.0001,at);pg.gain.exponentialRampToValueAtTime(rand(.012,.032),at+.006);
+      pg.gain.exponentialRampToValueAtTime(.0001,at+.065);
+      pop.connect(pg);pg.connect(master);pop.start(at);pop.stop(at+.07);
+    }
+    setTimeout(()=>{try{master.disconnect()}catch(e){}},1900);
   }
   function explode(x,y,color){
     playFirework();
